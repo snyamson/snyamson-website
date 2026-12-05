@@ -12,6 +12,8 @@ export default defineConfig({
   name: "snyamson-studio",
   title: "Snyamson — Content",
   basePath: studioBasePath,
+  // A framed Studio gets no sign-in cookie from the browser, so the token is kept in storage.
+  auth: { loginMethod: "token" },
   projectId,
   dataset,
   schema: { types: schemaTypes },
