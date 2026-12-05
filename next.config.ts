@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // Who may show the Studio in a frame: the site itself and the team workspace.
-const studioFrames = "frame-ancestors 'self' https://plan.snyamson.com";
+const studioFrames = "frame-ancestors 'self' https://workspace.snyamson.com";
 
 const nextConfig: NextConfig = {
   async headers() {
