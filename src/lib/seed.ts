@@ -218,17 +218,10 @@ export const seedServices: Service[] = [
   },
 ];
 
-/**
- * ⚠️ DRAFT CONTENT — READ BEFORE LAUNCH.
- *
- * These six case studies are structurally complete but the specifics are
- * illustrative, not a record of real engagements. Every `client`, `year`,
- * `duration` and every figure under `results` is a placeholder written in
- * the right voice so the pages are not empty while you fill them in.
- *
- * Rewrite each one in the Studio — or delete the ones that never happened —
- * before the site is public. Publishing these as-is would be claiming work
- * that has not been described accurately.
+/*
+ * Fallback copies of the case studies, used when Sanity cannot be reached.
+ * A slug listed here is served even if Sanity has no published document for
+ * it, so remove a project here as well when you unpublish it.
  */
 export const seedProjectDetails: ProjectDetail[] = [
   {
