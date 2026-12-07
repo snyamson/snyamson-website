@@ -1,27 +1,17 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 
-import { Loader } from "@/components/ui/Loader";
-import { RouteTransition } from "@/components/ui/RouteTransition";
 import { StagingBadge } from "@/components/ui/StagingBadge";
 import { isStaging, siteUrl } from "@/sanity/env";
 
 import "./globals.css";
 
-/* Neo-grotesque for display, so the very light large settings ("Hello" at
-   200) hold their shape the way the reference layout does. */
+/* The variable font, so the 800 and 900 headings are real weights on devices
+   that do not fall through to the system face. */
 const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600"],
   variable: "--font-inter-tight",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
   display: "swap",
 });
 
@@ -60,24 +50,11 @@ export default function RootLayout({
        attributes, so genuine mismatches anywhere inside still surface. */
     <html
       lang="en"
-      className={`${interTight.variable} ${inter.variable}`}
+      className={interTight.variable}
       suppressHydrationWarning
     >
-      <head>
-        {/* Reveal wrappers ship their pre-animation state inline, and the
-            loader is an opaque overlay only JS can dismiss. Without JS
-            nothing would ever clear either, so neutralise both. */}
-        <noscript>
-          <style>{`[data-reveal]{opacity:1 !important;transform:none !important;}[data-reveal-clip]{clip-path:none !important;}[data-split-shard]{transform:none !important;}[data-loader],[data-route-transition]{display:none !important;}`}</style>
-        </noscript>
-      </head>
       <body>
-        <Loader />
-        <RouteTransition />
         {children}
-        {/* Above everything, including the loader: the grain belongs to the
-            sheet, and a sheet does not stop being paper while it loads. */}
-        <div className="grain" aria-hidden />
         <StagingBadge />
 
         {/* Production only. Staging is a real deployment serving draft

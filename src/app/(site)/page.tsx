@@ -8,18 +8,19 @@ import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 import { WhatIDo } from "@/components/sections/WhatIDo";
+import { ScrollMotion } from "@/components/ui/ScrollMotion";
 import {
   contactQuery,
   heroQuery,
   processStepsQuery,
-  projectsQuery,
+  featuredProjectsQuery,
   servicesQuery,
   siteSettingsQuery,
   specialitiesQuery,
   type Contact as ContactContent,
   type Hero as HeroContent,
   type ProcessStep,
-  type Project,
+  type FeaturedProject,
   type Service,
   type SiteSettings,
   type Speciality,
@@ -28,7 +29,7 @@ import {
   seedContact,
   seedHero,
   seedProcessSteps,
-  seedProjects,
+  seedProjectDetails,
   seedServices,
   seedSiteSettings,
   seedSpecialities,
@@ -68,7 +69,12 @@ export default async function HomePage() {
       sanityFetch<Speciality[]>(specialitiesQuery, seedSpecialities),
       sanityFetch<ProcessStep[]>(processStepsQuery, seedProcessSteps),
       sanityFetch<Service[]>(servicesQuery, seedServices),
-      sanityFetch<Project[]>(projectsQuery, seedProjects),
+      sanityFetch<FeaturedProject[]>(
+        featuredProjectsQuery,
+        [...seedProjectDetails]
+          .sort((a, b) => (b.year ?? "").localeCompare(a.year ?? "") || a.order - b.order)
+          .slice(0, 4),
+      ),
       sanityFetch<ContactContent>(contactQuery, seedContact),
       getCv(),
     ]);
@@ -98,10 +104,11 @@ export default async function HomePage() {
         <WhatIDo specialities={specialities} />
         <Services services={services} />
         <Process steps={processSteps} />
-        <Contact contact={contactContent} settings={site} />
+        <Contact contact={contactContent} />
       </main>
 
       <Footer settings={site} />
+      <ScrollMotion />
     </>
   );
 }

@@ -263,6 +263,24 @@ export const projectBySlugQuery = groq`
   }
 `;
 
+/** The home page's four stories carry enough to fill their pop-up. */
+export type FeaturedProject = Pick<
+  ProjectDetail,
+  keyof Project | "summary" | "client" | "role" | "duration" | "results"
+>;
+
+export const featuredProjectsQuery = groq`
+  *[_type == "project" && defined(slug.current)]
+    | order(coalesce(year, "0000") desc, order asc)[0...4]{
+      ${projectCardFields},
+      summary,
+      client,
+      role,
+      duration,
+      "results": coalesce(results[]{ value, label }, [])
+    }
+`;
+
 /** Slugs for `generateStaticParams`. */
 export const projectSlugsQuery = groq`
   *[_type == "project" && defined(slug.current)].slug.current
